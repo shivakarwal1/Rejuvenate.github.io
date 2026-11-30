@@ -8,7 +8,431 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <style>
+    :root {
+      --primary: #5b7f6e;
+      --primary-dark: #3f5a4a;
+      --accent: #c9a977;
+      --accent-text: #a88a57;
+      --text: #2f3a35;
+      --muted: #6b7670;
+      --bg: #faf8f5;
+      --alt-bg: #f2efe9;
+      --white: #ffffff;
+      --border: #e8e2d9;
+      --radius: 12px;
+      --shadow: 0 8px 28px rgba(40, 55, 47, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    h1, h2, h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--primary-dark);
+      line-height: 1.15;
+    }
+    .container { max-width: 1150px; margin: 0 auto; padding: 0 5%; }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      margin-bottom: 0.75rem;
+    }
+
+    .button, .button-outline {
+      display: inline-block;
+      padding: 0.85rem 2rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s, transform 0.25s;
+    }
+    .button {
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+    }
+    .button:hover { background: var(--primary-dark); transform: translateY(-2px); }
+    .button-outline { border: 1px solid var(--primary); color: var(--primary-dark); }
+    .button-outline:hover { background: var(--primary); color: var(--white); }
+    .button.full { width: 100%; margin-top: 0.5rem; }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 248, 245, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+      position: relative;
+    }
+    .logo {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+    .site-nav { display: flex; align-items: center; gap: 1.75rem; }
+    .site-nav a {
+      position: relative;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: color 0.25s;
+    }
+    .site-nav a:not(.nav-cta)::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.25s;
+    }
+    .site-nav a:not(.nav-cta):hover { color: var(--primary); }
+    .site-nav a:not(.nav-cta):hover::after { width: 100%; }
+    .site-nav .nav-cta {
+      padding: 0.5rem 1.25rem;
+      border-radius: 999px;
+      background: var(--primary);
+      color: var(--white);
+    }
+    .site-nav .nav-cta:hover { background: var(--primary-dark); }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.25rem;
+    }
+    .menu-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--primary-dark);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 5rem 0 6rem;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(201, 169, 119, 0.15), transparent 40%),
+        linear-gradient(135deg, #eef3ef 0%, #f5efe6 100%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+    .lead {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 2.25rem;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .hero-note {
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+      font-weight: 500;
+    }
+
+    /* Booking form */
+    .booking-card {
+      background: var(--white);
+      padding: 2.5rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border-top: 3px solid var(--accent);
+    }
+    .booking-card h2 { font-size: 1.9rem; margin-bottom: 1.5rem; }
+    .booking-card label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .booking-card input,
+    .booking-card select {
+      display: block;
+      width: 100%;
+      margin-top: 0.35rem;
+      padding: 0.75rem 0.9rem;
+      font: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .booking-card input:focus,
+    .booking-card select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(91, 127, 110, 0.15);
+    }
+    .form-note {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .form-status {
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--primary-dark);
+      text-align: center;
+    }
+
+    /* Sections */
+    .section { padding: 6rem 0; }
+    .section.alt { background: var(--alt-bg); }
+    .section-head {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 3.5rem;
+    }
+    .section-head h2,
+    .about-grid h2,
+    .visit-grid h2 {
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .section-head p:not(.eyebrow) { color: var(--muted); }
+
+    /* Services */
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.75rem;
+    }
+    .service {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .service:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .service-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 0.25rem;
+    }
+    .service h3 { font-size: 1.5rem; }
+    .price {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--accent-text);
+    }
+    .duration {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+    .service p:last-child { color: var(--muted); font-size: 0.95rem; }
+    .note {
+      text-align: center;
+      margin-top: 2.5rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .about-text p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Reviews */
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.75rem;
+    }
+    .review {
+      background: var(--white);
+      padding: 2.25rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .review blockquote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.3rem;
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--primary-dark);
+      margin-bottom: 1.25rem;
+    }
+    .review figcaption {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Visit */
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .visit-grid > div > p { margin-bottom: 0.5rem; }
+    .address { font-size: 1.1rem; font-weight: 500; }
+    .visit-grid p a {
+      color: var(--primary-dark);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent);
+    }
+    .hours { margin-top: 2rem; }
+    .hours h3 { font-size: 1.4rem; margin-bottom: 0.75rem; }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+    .map-placeholder {
+      min-height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, #dfe8e2, #efe7da);
+      border: 1px dashed #b9c7bd;
+      color: var(--muted);
+      text-align: center;
+      padding: 2rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #2e4537;
+      color: #dfe9e2;
+      padding: 4rem 0 1.5rem;
+      font-size: 0.95rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .footer-heading {
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.6rem;
+    }
+    .site-footer p { margin-bottom: 0.4rem; opacity: 0.9; }
+    .site-footer a { text-decoration: none; }
+    .site-footer a:hover { color: var(--accent); }
+    .copyright {
+      text-align: center;
+      font-size: 0.85rem;
+      opacity: 0.7;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid,
+      .visit-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .menu-toggle { display: flex; }
+      .site-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+      .site-nav.open { display: flex; }
+      .site-nav a:not(.nav-cta) {
+        padding: 1rem 5%;
+        border-top: 1px solid var(--border);
+      }
+      .site-nav a::after { display: none; }
+      .site-nav .nav-cta {
+        margin: 1rem 5%;
+        text-align: center;
+      }
+      .hero { padding: 3.5rem 0 4rem; }
+      .booking-card { padding: 1.75rem; }
+      .section { padding: 4.5rem 0; }
+    }
+  </style>
 </head>
 <body>
 
@@ -85,55 +509,32 @@
 
         <div class="service-grid">
           <article class="service">
-            <div class="service-top">
-              <h3>Swedish Massage</h3>
-              <span class="price">$85</span>
-            </div>
+            <div class="service-top"><h3>Swedish Massage</h3><span class="price">$85</span></div>
             <p class="duration">60 minutes</p>
             <p>Long, flowing strokes that ease everyday muscle tension and promote deep relaxation.</p>
           </article>
-
           <article class="service">
-            <div class="service-top">
-              <h3>Deep Tissue Massage</h3>
-              <span class="price">$105</span>
-            </div>
+            <div class="service-top"><h3>Deep Tissue Massage</h3><span class="price">$105</span></div>
             <p class="duration">60 minutes</p>
             <p>Focused pressure on tight areas like the neck, shoulders, and lower back.</p>
           </article>
-
           <article class="service">
-            <div class="service-top">
-              <h3>Signature Facial</h3>
-              <span class="price">$75</span>
-            </div>
+            <div class="service-top"><h3>Signature Facial</h3><span class="price">$75</span></div>
             <p class="duration">50 minutes</p>
             <p>A cleanse, exfoliation, and hydrating mask tailored to your skin type.</p>
           </article>
-
           <article class="service">
-            <div class="service-top">
-              <h3>Prenatal Massage</h3>
-              <span class="price">$90</span>
-            </div>
+            <div class="service-top"><h3>Prenatal Massage</h3><span class="price">$90</span></div>
             <p class="duration">60 minutes</p>
             <p>Gentle, supportive care for expectant mothers, with positioning designed for comfort.</p>
           </article>
-
           <article class="service">
-            <div class="service-top">
-              <h3>Mindful Movement</h3>
-              <span class="price">$40</span>
-            </div>
+            <div class="service-top"><h3>Mindful Movement</h3><span class="price">$40</span></div>
             <p class="duration">45 minutes</p>
             <p>Guided stretching and breathwork to restore mobility and calm the mind.</p>
           </article>
-
           <article class="service">
-            <div class="service-top">
-              <h3>Couples Retreat</h3>
-              <span class="price">$170</span>
-            </div>
+            <div class="service-top"><h3>Couples Retreat</h3><span class="price">$170</span></div>
             <p class="duration">90 minutes</p>
             <p>Side-by-side massage in a shared room, with tea and a quiet cool-down afterward.</p>
           </article>
@@ -225,6 +626,32 @@
     <p class="copyright">&copy; 2026 Rejuvenate. All rights reserved.</p>
   </footer>
 
-  <script src="js/script.js"></script>
+  <script>
+    // Mobile menu
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.site-nav');
+
+    toggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    nav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Booking form (confirmation only until connected to a form service)
+    const form = document.querySelector('.booking-card');
+    const status = form.querySelector('.form-status');
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      status.textContent = 'Thanks! We received your request and will be in touch shortly.';
+      form.reset();
+    });
+  </script>
 </body>
 </html>
