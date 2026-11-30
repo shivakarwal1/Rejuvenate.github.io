@@ -3,39 +3,226 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rejuvenate | Wellness and Renewal</title>
+  <meta name="description" content="Rejuvenate is a neighborhood wellness studio offering massage, facials, and mindful movement sessions.">
+  <title>Rejuvenate | Massage, Facials and Wellness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <header>
-    <div class="logo">Rejuvenate</div>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="services.html">Services</a>
-      <a href="contact.html">Contact</a>
-    </nav>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#top" class="logo">Rejuvenate</a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#visit">Visit</a>
+        <a href="#book" class="nav-cta">Book Now</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <h1>Restore Your Balance</h1>
-      <p>Simple, restorative care to help you feel refreshed, focused, and at ease.</p>
-      <a class="button" href="contact.html">Book a Session</a>
-    </section>
+  <main id="top">
 
-    <section class="features">
-      <div class="card">
-        <h2>Mindful Wellness</h2>
-        <p>Guided breathing, stretching, and meditation sessions for everyday calm.</p>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">Massage &middot; Facials &middot; Mindful Wellness</p>
+          <h1>Take a breath. You've earned it.</h1>
+          <p class="lead">Rejuvenate is a neighborhood wellness studio where every session is tailored to how you feel that day. Walk in tense, leave lighter.</p>
+          <div class="hero-actions">
+            <a href="#book" class="button">Book a Session</a>
+            <a href="#services" class="button-outline">Explore Services</a>
+          </div>
+          <p class="hero-note">New clients receive 15% off their first visit.</p>
+        </div>
+
+        <form class="booking-card" id="book" action="#" method="post">
+          <h2>Request an appointment</h2>
+          <label>
+            Full name
+            <input type="text" name="name" required>
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" required>
+          </label>
+          <label>
+            Treatment
+            <select name="service" required>
+              <option value="">Choose a treatment</option>
+              <option>Swedish Massage</option>
+              <option>Deep Tissue Massage</option>
+              <option>Signature Facial</option>
+              <option>Prenatal Massage</option>
+              <option>Mindful Movement Session</option>
+            </select>
+          </label>
+          <label>
+            Preferred date
+            <input type="date" name="date">
+          </label>
+          <button type="submit" class="button full">Send Request</button>
+          <p class="form-note">We'll confirm your appointment within one business day.</p>
+          <p class="form-status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Services</p>
+          <h2>Treatments for body and mind</h2>
+          <p>Every treatment begins with a short conversation so we can adjust pressure, pace, and technique to your needs.</p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service">
+            <div class="service-top">
+              <h3>Swedish Massage</h3>
+              <span class="price">$85</span>
+            </div>
+            <p class="duration">60 minutes</p>
+            <p>Long, flowing strokes that ease everyday muscle tension and promote deep relaxation.</p>
+          </article>
+
+          <article class="service">
+            <div class="service-top">
+              <h3>Deep Tissue Massage</h3>
+              <span class="price">$105</span>
+            </div>
+            <p class="duration">60 minutes</p>
+            <p>Focused pressure on tight areas like the neck, shoulders, and lower back.</p>
+          </article>
+
+          <article class="service">
+            <div class="service-top">
+              <h3>Signature Facial</h3>
+              <span class="price">$75</span>
+            </div>
+            <p class="duration">50 minutes</p>
+            <p>A cleanse, exfoliation, and hydrating mask tailored to your skin type.</p>
+          </article>
+
+          <article class="service">
+            <div class="service-top">
+              <h3>Prenatal Massage</h3>
+              <span class="price">$90</span>
+            </div>
+            <p class="duration">60 minutes</p>
+            <p>Gentle, supportive care for expectant mothers, with positioning designed for comfort.</p>
+          </article>
+
+          <article class="service">
+            <div class="service-top">
+              <h3>Mindful Movement</h3>
+              <span class="price">$40</span>
+            </div>
+            <p class="duration">45 minutes</p>
+            <p>Guided stretching and breathwork to restore mobility and calm the mind.</p>
+          </article>
+
+          <article class="service">
+            <div class="service-top">
+              <h3>Couples Retreat</h3>
+              <span class="price">$170</span>
+            </div>
+            <p class="duration">90 minutes</p>
+            <p>Side-by-side massage in a shared room, with tea and a quiet cool-down afterward.</p>
+          </article>
+        </div>
+        <p class="note">Prices are starting rates. Add-ons and extended sessions are available.</p>
+      </div>
+    </section>
+
+    <section class="section alt" id="about">
+      <div class="container about-grid">
+        <div>
+          <p class="eyebrow">About Us</p>
+          <h2>A studio built around slowing down</h2>
+        </div>
+        <div class="about-text">
+          <p>Rejuvenate opened with a simple idea: most people don't need a spa day, they need a regular place to reset. Our therapists are licensed, continuously trained, and genuinely curious about what helps each client feel better.</p>
+          <p>Treatment rooms are kept warm, quiet, and uncluttered. We keep the lights low, the music soft, and the schedule unhurried, so you can actually switch off.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Client Reviews</p>
+          <h2>What our clients say</h2>
+        </div>
+        <div class="review-grid">
+          <figure class="review">
+            <blockquote>"I walked in stressed and walked out feeling like myself again. The therapist listened first, which made all the difference."</blockquote>
+            <figcaption>Placeholder Client, Regular since 2023</figcaption>
+          </figure>
+          <figure class="review">
+            <blockquote>"The facial was the most relaxing hour I've had in months. My skin looked brighter the next morning."</blockquote>
+            <figcaption>Placeholder Client, First-time visitor</figcaption>
+          </figure>
+          <figure class="review">
+            <blockquote>"Booking was easy, the room felt private, and I left with a plan for stretching at home. Highly recommend."</blockquote>
+            <figcaption>Placeholder Client, Couples Retreat</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="visit">
+      <div class="container visit-grid">
+        <div>
+          <p class="eyebrow">Visit Us</p>
+          <h2>Find your way to Rejuvenate</h2>
+          <p class="address">123 Main Street, Your City, ST 00000</p>
+          <p><a href="tel:+15551234567">(555) 123-4567</a></p>
+          <p><a href="mailto:hello@rejuvenate.example">hello@rejuvenate.example</a></p>
+
+          <div class="hours">
+            <h3>Hours</h3>
+            <div class="hours-row"><span>Monday to Friday</span><span>9:00am to 8:00pm</span></div>
+            <div class="hours-row"><span>Saturday</span><span>10:00am to 6:00pm</span></div>
+            <div class="hours-row"><span>Sunday</span><span>10:00am to 4:00pm</span></div>
+          </div>
+        </div>
+        <div class="map-placeholder">
+          <p>Map or photo of the studio goes here</p>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <footer>
-    <p>&copy; 2026 Rejuvenate. All rights reserved.</p>
-    <p>123 Main Street, Your City | (555) 123-4567</p>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-logo">Rejuvenate</p>
+        <p>Massage, facials, and mindful wellness for body and mind.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Explore</p>
+        <p><a href="#services">Services</a></p>
+        <p><a href="#about">About</a></p>
+        <p><a href="#reviews">Reviews</a></p>
+        <p><a href="#book">Book a session</a></p>
+      </div>
+      <div>
+        <p class="footer-heading">Contact</p>
+        <p>123 Main Street, Your City</p>
+        <p>(555) 123-4567</p>
+        <p>hello@rejuvenate.example</p>
+      </div>
+    </div>
+    <p class="copyright">&copy; 2026 Rejuvenate. All rights reserved.</p>
   </footer>
 
   <script src="js/script.js"></script>
