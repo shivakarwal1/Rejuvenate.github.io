@@ -3,79 +3,83 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Rejuvenate is a neighborhood wellness studio offering massage, facials, and mindful movement sessions.">
-  <title>Rejuvenate | Massage, Facials and Wellness</title>
+  <meta name="description" content="Rejuvenate is a sensor and control system in development to help power-assist wheelchair users manage slopes more safely and with less effort.">
+  <title>Rejuvenate | Incline-Aware Power Assist for Wheelchairs</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #5b7f6e;
-      --primary-dark: #3f5a4a;
-      --accent: #c9a977;
-      --accent-text: #a88a57;
-      --text: #2f3a35;
-      --muted: #6b7670;
-      --bg: #faf8f5;
-      --alt-bg: #f2efe9;
+      --navy: #1f3a4d;
+      --navy-dark: #15293a;
+      --accent: #e07a3f;
+      --accent-dark: #c4632a;
+      --text: #1d2a33;
+      --muted: #5b6b77;
+      --bg: #f6f7f9;
       --white: #ffffff;
-      --border: #e8e2d9;
-      --radius: 12px;
-      --shadow: 0 8px 28px rgba(40, 55, 47, 0.08);
+      --border: #dfe4e9;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(21, 41, 58, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
     body {
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       color: var(--text);
       background: var(--bg);
       line-height: 1.6;
     }
     a { color: inherit; }
-    h1, h2, h3 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      color: var(--primary-dark);
-      line-height: 1.15;
-    }
+    h1, h2, h3 { color: var(--navy-dark); line-height: 1.15; }
     .container { max-width: 1150px; margin: 0 auto; padding: 0 5%; }
+
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 0;
+      background: var(--navy);
+      color: var(--white);
+      padding: 0.5rem 1rem;
+      z-index: 200;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; }
 
     .eyebrow {
       font-size: 0.78rem;
       font-weight: 600;
-      letter-spacing: 0.15em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--accent-text);
+      color: var(--accent-dark);
       margin-bottom: 0.75rem;
     }
 
     .button, .button-outline {
       display: inline-block;
-      padding: 0.85rem 2rem;
+      padding: 0.9rem 1.9rem;
       border-radius: 999px;
       text-decoration: none;
-      font-weight: 500;
+      font-weight: 600;
       font-size: 0.95rem;
       text-align: center;
       cursor: pointer;
       transition: background 0.25s, color 0.25s, transform 0.25s;
     }
-    .button {
-      background: var(--primary);
-      color: var(--white);
-      border: none;
-    }
-    .button:hover { background: var(--primary-dark); transform: translateY(-2px); }
-    .button-outline { border: 1px solid var(--primary); color: var(--primary-dark); }
-    .button-outline:hover { background: var(--primary); color: var(--white); }
-    .button.full { width: 100%; margin-top: 0.5rem; }
+    .button { background: var(--accent); color: var(--white); border: none; }
+    .button:hover { background: var(--accent-dark); transform: translateY(-2px); }
+    .button-outline { border: 2px solid var(--navy); color: var(--navy); }
+    .button-outline:hover { background: var(--navy); color: var(--white); }
+    .button.full { width: 100%; }
 
     /* Header */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(250, 248, 245, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
@@ -88,40 +92,28 @@
       position: relative;
     }
     .logo {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.8rem;
+      font-size: 1.5rem;
       font-weight: 700;
-      color: var(--primary-dark);
+      color: var(--navy);
       text-decoration: none;
+      letter-spacing: -0.01em;
     }
+    .logo span { color: var(--accent); }
     .site-nav { display: flex; align-items: center; gap: 1.75rem; }
     .site-nav a {
-      position: relative;
       text-decoration: none;
       font-size: 0.95rem;
       font-weight: 500;
       color: var(--text);
-      transition: color 0.25s;
     }
-    .site-nav a:not(.nav-cta)::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: -4px;
-      width: 0;
-      height: 2px;
-      background: var(--accent);
-      transition: width 0.25s;
-    }
-    .site-nav a:not(.nav-cta):hover { color: var(--primary); }
-    .site-nav a:not(.nav-cta):hover::after { width: 100%; }
+    .site-nav a:not(.nav-cta):hover { color: var(--accent-dark); }
     .site-nav .nav-cta {
-      padding: 0.5rem 1.25rem;
+      padding: 0.55rem 1.3rem;
       border-radius: 999px;
-      background: var(--primary);
+      background: var(--navy);
       color: var(--white);
     }
-    .site-nav .nav-cta:hover { background: var(--primary-dark); }
+    .site-nav .nav-cta:hover { background: var(--navy-dark); }
 
     .menu-toggle {
       display: none;
@@ -136,25 +128,26 @@
       display: block;
       width: 24px;
       height: 2px;
-      background: var(--primary-dark);
+      background: var(--navy);
     }
 
     /* Hero */
     .hero {
-      padding: 5rem 0 6rem;
+      padding: 5rem 0 5.5rem;
       background:
-        radial-gradient(circle at 85% 20%, rgba(201, 169, 119, 0.15), transparent 40%),
-        linear-gradient(135deg, #eef3ef 0%, #f5efe6 100%);
+        radial-gradient(circle at 90% 10%, rgba(224, 122, 63, 0.12), transparent 40%),
+        linear-gradient(135deg, #ffffff 0%, #e9eff4 100%);
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-columns: 1.05fr 0.95fr;
       gap: 4rem;
       align-items: center;
     }
     .hero h1 {
-      font-size: clamp(2.6rem, 5vw, 4rem);
-      font-weight: 600;
+      font-size: clamp(2.5rem, 5vw, 3.9rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
       margin-bottom: 1.25rem;
     }
     .lead {
@@ -164,31 +157,292 @@
       margin-bottom: 2.25rem;
     }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
-    .hero-note {
+    .status-note {
       margin-top: 1.5rem;
       font-size: 0.9rem;
-      color: var(--primary-dark);
+      color: var(--navy);
       font-weight: 500;
     }
 
-    /* Booking form */
-    .booking-card {
+    .hero-panel {
+      background: var(--white);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 2.25rem;
+      border-top: 4px solid var(--accent);
+    }
+    .hero-panel h2 { font-size: 1.5rem; margin-bottom: 1.25rem; }
+    .panel-row {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .panel-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .panel-row strong { display: block; color: var(--navy-dark); font-size: 1rem; }
+    .panel-row span { color: var(--muted); font-size: 0.92rem; }
+    .panel-icon {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #fbe9dc;
+      color: var(--accent-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    /* Sections */
+    .section { padding: 6rem 0; }
+    .section.alt { background: var(--white); }
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 3.5rem;
+    }
+    .section-head h2,
+    .split h2 {
+      font-size: clamp(2rem, 3.5vw, 2.7rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 1rem;
+    }
+    .section-head p:not(.eyebrow) { color: var(--muted); }
+
+    /* Problem cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.75rem;
+    }
+    .card {
+      background: var(--bg);
+      padding: 2rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* How it works */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .split > div > p { color: var(--muted); margin-bottom: 1rem; }
+    .sense-list {
+      list-style: none;
+      display: grid;
+      gap: 1rem;
+    }
+    .sense-list li {
+      display: flex;
+      gap: 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+    }
+    .sense-list strong { display: block; color: var(--navy-dark); margin-bottom: 0.2rem; }
+    .sense-list span { color: var(--muted); font-size: 0.95rem; }
+
+    .behavior {
+      margin-top: 2rem;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+    .behavior h3 { color: var(--white); font-size: 1.3rem; margin-bottom: 1rem; }
+    .behavior ol { padding-left: 1.25rem; }
+    .behavior li { margin-bottom: 0.6rem; font-size: 0.95rem; color: #d6e0e8; }
+    .behavior li strong { color: var(--accent); }
+    .behavior .disclaimer {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+
+    /* Safety */
+    .safety-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.75rem;
+    }
+    .safety-item {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: var(--radius);
+      border-left: 4px solid var(--accent);
+      box-shadow: var(--shadow);
+    }
+    .safety-item h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .safety-item p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Who it's for */
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .audience {
+      background: var(--white);
+      padding: 1.75rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .audience h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+    .audience p { color: var(--muted); font-size: 0.92rem; }
+
+    /* Roadmap */
+    .roadmap {
+      max-width: 780px;
+      margin: 0 auto;
+      position: relative;
+      padding-left: 2rem;
+    }
+    .roadmap::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 0.5rem;
+      bottom: 0.5rem;
+      width: 2px;
+      background: var(--border);
+    }
+    .milestone {
+      position: relative;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .milestone::before {
+      content: '';
+      position: absolute;
+      left: -2rem;
+      top: 1.75rem;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+      transform: translateX(-50%);
+    }
+    .milestone-period {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      margin-bottom: 0.3rem;
+    }
+    .milestone h3 { font-size: 1.15rem; margin-bottom: 0.35rem; }
+    .milestone p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Pilot */
+    .pilot-box {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 20px;
+      padding: 3.5rem;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .pilot-box h2 {
+      color: var(--white);
+      font-size: clamp(2rem, 3.5vw, 2.5rem);
+      margin-bottom: 1rem;
+    }
+    .pilot-box p { color: #d6e0e8; margin-bottom: 1rem; }
+    .pilot-list {
+      list-style: none;
+    }
+    .pilot-list li {
+      padding: 0.9rem 0 0.9rem 2rem;
+      position: relative;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      color: #d6e0e8;
+      font-size: 0.95rem;
+    }
+    .pilot-list li::before {
+      content: '\2192';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .pilot-list li:last-child { border-bottom: none; }
+
+    /* FAQ */
+    .faq { max-width: 780px; margin: 0 auto; }
+    .faq details {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      padding: 1.25rem 1.5rem;
+    }
+    .faq summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--navy-dark);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after {
+      content: '+';
+      font-size: 1.4rem;
+      color: var(--accent-dark);
+      line-height: 1;
+    }
+    .faq details[open] summary::after { content: '\2212'; }
+    .faq details p {
+      margin-top: 0.9rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .contact-info p { color: var(--muted); margin-bottom: 0.6rem; }
+    .contact-info a { color: var(--navy); font-weight: 500; }
+    .contact-info h3 { font-size: 1.3rem; margin: 2rem 0 0.75rem; }
+    .contact-info h3:first-of-type { margin-top: 0; }
+    .inquiry-form {
       background: var(--white);
       padding: 2.5rem;
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      border-top: 3px solid var(--accent);
+      border-top: 4px solid var(--accent);
     }
-    .booking-card h2 { font-size: 1.9rem; margin-bottom: 1.5rem; }
-    .booking-card label {
+    .inquiry-form label {
       display: block;
       font-size: 0.875rem;
       font-weight: 500;
       color: var(--muted);
       margin-bottom: 1rem;
     }
-    .booking-card input,
-    .booking-card select {
+    .inquiry-form input,
+    .inquiry-form select,
+    .inquiry-form textarea {
       display: block;
       width: 100%;
       margin-top: 0.35rem;
@@ -200,11 +454,18 @@
       border: 1px solid var(--border);
       border-radius: 8px;
     }
-    .booking-card input:focus,
-    .booking-card select:focus {
+    .inquiry-form textarea { min-height: 110px; resize: vertical; }
+    .inquiry-form input:focus,
+    .inquiry-form select:focus,
+    .inquiry-form textarea:focus {
       outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(91, 127, 110, 0.15);
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(31, 58, 77, 0.15);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
     }
     .form-note {
       margin-top: 1rem;
@@ -216,151 +477,24 @@
       margin-top: 0.75rem;
       font-size: 0.9rem;
       font-weight: 500;
-      color: var(--primary-dark);
+      color: var(--navy);
       text-align: center;
+      min-height: 1.2em;
     }
 
-    /* Sections */
-    .section { padding: 6rem 0; }
-    .section.alt { background: var(--alt-bg); }
-    .section-head {
-      text-align: center;
-      max-width: 620px;
-      margin: 0 auto 3.5rem;
-    }
-    .section-head h2,
-    .about-grid h2,
-    .visit-grid h2 {
-      font-size: clamp(2rem, 3.5vw, 2.8rem);
-      font-weight: 600;
-      margin-bottom: 1rem;
-    }
-    .section-head p:not(.eyebrow) { color: var(--muted); }
-
-    /* Services */
-    .service-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.75rem;
-    }
-    .service {
-      background: var(--white);
-      padding: 2rem;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      transition: transform 0.25s, box-shadow 0.25s;
-    }
-    .service:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-    .service-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-      margin-bottom: 0.25rem;
-    }
-    .service h3 { font-size: 1.5rem; }
-    .price {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.5rem;
-      font-weight: 600;
-      color: var(--accent-text);
-    }
-    .duration {
+    /* Legal note */
+    .legal-note {
+      background: var(--alt-bg, #f2efe9);
+      padding: 1.5rem 0;
       font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--primary);
-      margin-bottom: 0.75rem;
-    }
-    .service p:last-child { color: var(--muted); font-size: 0.95rem; }
-    .note {
-      text-align: center;
-      margin-top: 2.5rem;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    /* About */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 4rem;
-      align-items: start;
-    }
-    .about-text p {
-      color: var(--muted);
-      font-size: 1.05rem;
-      margin-bottom: 1.25rem;
-    }
-
-    /* Reviews */
-    .review-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.75rem;
-    }
-    .review {
-      background: var(--white);
-      padding: 2.25rem;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .review blockquote {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.3rem;
-      font-style: italic;
-      line-height: 1.45;
-      color: var(--primary-dark);
-      margin-bottom: 1.25rem;
-    }
-    .review figcaption {
-      font-size: 0.88rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    /* Visit */
-    .visit-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
-    }
-    .visit-grid > div > p { margin-bottom: 0.5rem; }
-    .address { font-size: 1.1rem; font-weight: 500; }
-    .visit-grid p a {
-      color: var(--primary-dark);
-      text-decoration: none;
-      border-bottom: 1px solid var(--accent);
-    }
-    .hours { margin-top: 2rem; }
-    .hours h3 { font-size: 1.4rem; margin-bottom: 0.75rem; }
-    .hours-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 0.7rem 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.95rem;
-    }
-    .map-placeholder {
-      min-height: 340px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: var(--radius);
-      background: linear-gradient(135deg, #dfe8e2, #efe7da);
-      border: 1px dashed #b9c7bd;
       color: var(--muted);
       text-align: center;
-      padding: 2rem;
     }
 
     /* Footer */
     .site-footer {
-      background: #2e4537;
-      color: #dfe9e2;
+      background: var(--navy-dark);
+      color: #d6e0e8;
       padding: 4rem 0 1.5rem;
       font-size: 0.95rem;
     }
@@ -371,12 +505,12 @@
       margin-bottom: 3rem;
     }
     .footer-logo {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.7rem;
+      font-size: 1.5rem;
       font-weight: 700;
       color: var(--white);
       margin-bottom: 0.5rem;
     }
+    .footer-logo span { color: var(--accent); }
     .footer-heading {
       font-weight: 600;
       color: var(--white);
@@ -396,11 +530,13 @@
     /* Responsive */
     @media (max-width: 900px) {
       .hero-grid,
-      .about-grid,
-      .visit-grid {
+      .split,
+      .contact-grid,
+      .pilot-box {
         grid-template-columns: 1fr;
         gap: 2.5rem;
       }
+      .pilot-box { padding: 2.5rem; }
     }
 
     @media (max-width: 760px) {
@@ -414,7 +550,7 @@
         flex-direction: column;
         align-items: stretch;
         gap: 0;
-        background: var(--bg);
+        background: var(--white);
         border-bottom: 1px solid var(--border);
         box-shadow: var(--shadow);
       }
@@ -423,207 +559,396 @@
         padding: 1rem 5%;
         border-top: 1px solid var(--border);
       }
-      .site-nav a::after { display: none; }
       .site-nav .nav-cta {
         margin: 1rem 5%;
         text-align: center;
       }
       .hero { padding: 3.5rem 0 4rem; }
-      .booking-card { padding: 1.75rem; }
       .section { padding: 4.5rem 0; }
+      .inquiry-form { padding: 1.75rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .roadmap { padding-left: 1.75rem; }
+      .milestone::before { left: -1.75rem; }
+      .pilot-box { padding: 1.75rem; }
     }
   </style>
 </head>
 <body>
 
+  <a href="#main" class="skip-link">Skip to content</a>
+
   <header class="site-header">
     <div class="container nav-wrap">
-      <a href="#top" class="logo">Rejuvenate</a>
-      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+      <a href="#top" class="logo">Rejuvenate<span>.</span></a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
         <span></span><span></span><span></span>
       </button>
-      <nav class="site-nav">
-        <a href="#services">Services</a>
-        <a href="#about">About</a>
-        <a href="#reviews">Reviews</a>
-        <a href="#visit">Visit</a>
-        <a href="#book" class="nav-cta">Book Now</a>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#safety">Safety</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact" class="nav-cta">Join the Pilot</a>
       </nav>
     </div>
   </header>
 
-  <main id="top">
+  <main id="main">
 
-    <section class="hero">
+    <section class="hero" id="top">
       <div class="container hero-grid">
-        <div class="hero-text">
-          <p class="eyebrow">Massage &middot; Facials &middot; Mindful Wellness</p>
-          <h1>Take a breath. You've earned it.</h1>
-          <p class="lead">Rejuvenate is a neighborhood wellness studio where every session is tailored to how you feel that day. Walk in tense, leave lighter.</p>
+        <div>
+          <p class="eyebrow">Incline-Aware Power Assist</p>
+          <h1>Less effort on the hill. More control on the way down.</h1>
+          <p class="lead">Rejuvenate is a sensor and control system in development for power-assist wheelchairs. It senses slopes and adjusts how the chair drives, so users don't have to manage every hill by hand.</p>
           <div class="hero-actions">
-            <a href="#book" class="button">Book a Session</a>
-            <a href="#services" class="button-outline">Explore Services</a>
+            <a href="#contact" class="button">Join the Pilot Waitlist</a>
+            <a href="#how-it-works" class="button-outline">How It Works</a>
           </div>
-          <p class="hero-note">New clients receive 15% off their first visit.</p>
+          <p class="status-note">Currently in development. Not yet available for sale.</p>
         </div>
 
-        <form class="booking-card" id="book" action="#" method="post">
-          <h2>Request an appointment</h2>
+        <div class="hero-panel">
+          <h2>Built for the daily routes that are hardest</h2>
+          <div class="panel-row">
+            <div class="panel-icon">01</div>
+            <div>
+              <strong>Hills</strong>
+              <span>Assist increases automatically when the chair starts to climb.</span>
+            </div>
+          </div>
+          <div class="panel-row">
+            <div class="panel-icon">02</div>
+            <div>
+              <strong>Descents</strong>
+              <span>Speed is limited so the chair doesn't build momentum on its own.</span>
+            </div>
+          </div>
+          <div class="panel-row">
+            <div class="panel-icon">03</div>
+            <div>
+              <strong>Steep grades</strong>
+              <span>Brakes engage when a slope is too steep to continue safely.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="problem">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">The Problem</p>
+          <h2>Slopes are a daily source of strain and risk</h2>
+          <p>Wheelchair users, caregivers, and clinicians often describe ramps and hills as one of the hardest parts of getting around.</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <h3>Physical load</h3>
+            <p>Pushing uphill takes large amounts of upper-body effort, and repeated effort can contribute to shoulder strain and fatigue.</p>
+          </article>
+          <article class="card">
+            <h3>Loss of control</h3>
+            <p>Going downhill without support can build speed quickly, which creates a real risk of tipping or losing control.</p>
+          </article>
+          <article class="card">
+            <h3>Unpredictable terrain</h3>
+            <p>Users often can't judge how steep a slope is until they are already on it. Most current chairs rely on manual speed adjustments that vary from one trip to the next.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="how-it-works">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">How It Works</p>
+          <h2>Sensing that works in the background</h2>
+          <p>Rejuvenate is designed as a retrofit module for power-assist and power wheelchairs. It combines several kinds of sensing with one control layer, so the chair can cross-check what it detects rather than relying on a single signal.</p>
+          <p>The module is designed to take the decisions about slopes out of the user's hands, while leaving steering and overall control with the user.</p>
+        </div>
+
+        <div>
+          <ul class="sense-list">
+            <li>
+              <div>
+                <strong>Tilt sensing</strong>
+                <span>Measures the angle of the seat to estimate how steep the ground is.</span>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Weight distribution</strong>
+                <span>Checks how load shifts across the chair, as a second measure of the slope.</span>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Wheel motion</strong>
+                <span>Compares commanded speed with actual wheel movement to detect slipping and rollback.</span>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Obstacle and drop-off detection</strong>
+                <span>Looks ahead for changes in the path that call for slowing down.</span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="behavior">
+            <h3>How the chair responds</h3>
+            <ol>
+              <li><strong>Level ground:</strong> the chair drives normally, with no added assist.</li>
+              <li><strong>Uphill:</strong> motor assist increases to help the user climb.</li>
+              <li><strong>Steeper slopes:</strong> speed is limited and a rollback guard helps prevent backward movement.</li>
+              <li><strong>Very steep slopes:</strong> brakes engage, and the user is guided to reverse to level ground.</li>
+            </ol>
+            <p class="disclaimer">These behaviors describe the design approach. Specific thresholds are being refined through testing and are not final.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="safety">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Safety First</p>
+          <h2>Designed to fail safe</h2>
+          <p>Safety is the foundation of Rejuvenate. Each design principle below is being verified before the module reaches any user.</p>
+        </div>
+
+        <div class="safety-list">
+          <article class="safety-item">
+            <h3>Uphill and downhill are handled differently</h3>
+            <p>Assist is applied only when climbing. On descents, the system limits speed and uses brake logic, so the chair never pushes the user forward.</p>
+          </article>
+          <article class="safety-item">
+            <h3>Faults default to a safe state</h3>
+            <p>If a sensor fails or disagrees with the others, the chair slows, holds, or brakes. It does not continue at full assist.</p>
+          </article>
+          <article class="safety-item">
+            <h3>Sensors cross-check each other</h3>
+            <p>Bumps, cross-slopes, curb cuts, and sudden stops can confuse a single sensor, so readings are filtered and compared across inputs.</p>
+          </article>
+          <article class="safety-item">
+            <h3>Brakes are independently verified</h3>
+            <p>Brake performance is tested on the maximum rated slope with a user and load before any pilot unit is used.</p>
+          </article>
+          <article class="safety-item">
+            <h3>Tested with real users</h3>
+            <p>Thresholds will be tuned on real terrain and with real users, since slopes, chairs, and body types all vary.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="audience">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Who It's For</p>
+          <h2>Built with the people who use it</h2>
+          <p>Our early work focuses on a small number of groups so that feedback stays clear and useful.</p>
+        </div>
+
+        <div class="audience-grid">
+          <div class="audience">
+            <h3>Power and power-assist users</h3>
+            <p>People who travel outdoors or along hilly routes every day.</p>
+          </div>
+          <div class="audience">
+            <h3>Manual wheelchair users</h3>
+            <p>People who want less upper-body strain on slopes.</p>
+          </div>
+          <div class="audience">
+            <h3>Caregivers</h3>
+            <p>Those who push chairs and want to reduce effort and risk.</p>
+          </div>
+          <div class="audience">
+            <h3>Clinics and care communities</h3>
+            <p>Rehab clinics, senior living communities, and hospitals that support many users at once.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="roadmap">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Roadmap</p>
+          <h2>From prototype to pilot</h2>
+          <p>Our first 18 months focus on building and testing the system, then placing pilot units with partner clinics.</p>
+        </div>
+
+        <div class="roadmap">
+          <div class="milestone">
+            <p class="milestone-period">Months 0 to 3</p>
+            <h3>Foundation</h3>
+            <p>Company formation, a patent landscape review, and a bench test plan.</p>
+          </div>
+          <div class="milestone">
+            <p class="milestone-period">Months 3 to 6</p>
+            <h3>Engineering prototype</h3>
+            <p>Build the prototype and complete bench testing on a tilt platform.</p>
+          </div>
+          <div class="milestone">
+            <p class="milestone-period">Months 6 to 9</p>
+            <h3>Field testing</h3>
+            <p>Test on a donor chair in real conditions, then tune thresholds and direction logic.</p>
+          </div>
+          <div class="milestone">
+            <p class="milestone-period">Months 9 to 12</p>
+            <h3>Clinical pilot</h3>
+            <p>Place pilot units with two or three clinics and gather structured feedback on safety and usefulness.</p>
+          </div>
+          <div class="milestone">
+            <p class="milestone-period">Months 12 to 18</p>
+            <h3>Regulatory and partners</h3>
+            <p>Use pilot results to support regulatory preparation and begin working with dealers and equipment suppliers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="pilot">
+      <div class="container">
+        <div class="pilot-box">
+          <div>
+            <p class="eyebrow" style="color: #f0a674;">Pilot Program</p>
+            <h2>Help shape the first version</h2>
+            <p>We're looking for rehab clinics, assistive technology centers, and wheelchair users who regularly travel on hills or ramps to take part in our pilot.</p>
+            <p>Pilot participants will help us test safety, comfort, and everyday usefulness. Pricing and availability will be announced after the pilot.</p>
+          </div>
+          <ul class="pilot-list">
+            <li>Two or three partner clinics for the first pilot</li>
+            <li>A limited number of units, with supervised fitting</li>
+            <li>Structured feedback on safety, comfort, and usefulness</li>
+            <li>Clear information about what is and isn't yet proven</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2>Common questions</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Can I buy Rejuvenate today?</summary>
+            <p>Not yet. Rejuvenate is in development, and we are working with partners on a pilot before any sales begin. Join the waitlist to hear when that changes.</p>
+          </details>
+          <details>
+            <summary>Is Rejuvenate approved by the FDA?</summary>
+            <p>Not at this time. Regulatory classification and any required submissions are still being evaluated with qualified advisors, and we will share the status once it is confirmed.</p>
+          </details>
+          <details>
+            <summary>Will it work with my chair?</summary>
+            <p>The first version is planned for power-assist and power wheelchairs, but compatibility depends on the chair. Share the make and model when you join the waitlist, and we'll let you know as the list of supported chairs is confirmed.</p>
+          </details>
+          <details>
+            <summary>How will it know whether I'm going uphill or downhill?</summary>
+            <p>The system uses several sensing inputs together, so it can tell a climb from a descent and respond differently to each. This is one of the main areas we are testing before any pilot begins.</p>
+          </details>
+          <details>
+            <summary>Will insurance cover it?</summary>
+            <p>Coverage depends on your insurance plan, location, and medical needs. Many accessories are covered only when they are documented as medically necessary, so we recommend speaking with your provider or a healthcare professional. We will share more as our plans become clearer.</p>
+          </details>
+          <details>
+            <summary>Is the system safe?</summary>
+            <p>Safety is our first priority. The design includes fail-safe behavior, independent brake testing, and real-world testing before any user relies on it. We will share safety results as they are verified.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <p class="eyebrow">Get in Touch</p>
+          <h2 style="font-size: clamp(2rem, 3.5vw, 2.7rem); font-weight: 700; margin-bottom: 1rem;">Join the waitlist or start a conversation</h2>
+          <p>Whether you're a user, caregiver, clinician, dealer, or potential partner, we'd like to hear from you. We reply within one business day.</p>
+
+          <h3>Email</h3>
+          <p><a href="mailto:hello@rejuvenatemobility.example">hello@rejuvenatemobility.example</a></p>
+
+          <h3>Phone</h3>
+          <p><a href="tel:+15551234567">(555) 123-4567</a></p>
+
+          <h3>Mailing address</h3>
+          <p>123 Main Street, Your City, ST 00000</p>
+        </div>
+
+        <form class="inquiry-form" id="inquiry" action="#" method="post">
+          <div class="form-row">
+            <label>
+              Full name
+              <input type="text" name="name" autocomplete="name" required>
+            </label>
+            <label>
+              Email
+              <input type="email" name="email" autocomplete="email" required>
+            </label>
+          </div>
           <label>
-            Full name
-            <input type="text" name="name" required>
-          </label>
-          <label>
-            Email
-            <input type="email" name="email" required>
-          </label>
-          <label>
-            Treatment
-            <select name="service" required>
-              <option value="">Choose a treatment</option>
-              <option>Swedish Massage</option>
-              <option>Deep Tissue Massage</option>
-              <option>Signature Facial</option>
-              <option>Prenatal Massage</option>
-              <option>Mindful Movement Session</option>
+            I am a
+            <select name="role" required>
+              <option value="">Choose one</option>
+              <option>Wheelchair user</option>
+              <option>Caregiver</option>
+              <option>Clinician or therapist</option>
+              <option>Clinic or care community</option>
+              <option>Dealer or equipment supplier</option>
+              <option>Investor or other partner</option>
             </select>
           </label>
           <label>
-            Preferred date
-            <input type="date" name="date">
+            Chair make and model (optional)
+            <input type="text" name="chair">
           </label>
-          <button type="submit" class="button full">Send Request</button>
-          <p class="form-note">We'll confirm your appointment within one business day.</p>
+          <label>
+            Message (optional)
+            <textarea name="message" placeholder="Tell us about your routes, your questions, or how you'd like to take part."></textarea>
+          </label>
+          <button type="submit" class="button full">Join the Waitlist</button>
+          <p class="form-note">Your details are used only to respond to your message and share pilot updates. We don't sell your information.</p>
           <p class="form-status" aria-live="polite"></p>
         </form>
       </div>
     </section>
 
-    <section class="section" id="services">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Services</p>
-          <h2>Treatments for body and mind</h2>
-          <p>Every treatment begins with a short conversation so we can adjust pressure, pace, and technique to your needs.</p>
-        </div>
-
-        <div class="service-grid">
-          <article class="service">
-            <div class="service-top"><h3>Swedish Massage</h3><span class="price">$85</span></div>
-            <p class="duration">60 minutes</p>
-            <p>Long, flowing strokes that ease everyday muscle tension and promote deep relaxation.</p>
-          </article>
-          <article class="service">
-            <div class="service-top"><h3>Deep Tissue Massage</h3><span class="price">$105</span></div>
-            <p class="duration">60 minutes</p>
-            <p>Focused pressure on tight areas like the neck, shoulders, and lower back.</p>
-          </article>
-          <article class="service">
-            <div class="service-top"><h3>Signature Facial</h3><span class="price">$75</span></div>
-            <p class="duration">50 minutes</p>
-            <p>A cleanse, exfoliation, and hydrating mask tailored to your skin type.</p>
-          </article>
-          <article class="service">
-            <div class="service-top"><h3>Prenatal Massage</h3><span class="price">$90</span></div>
-            <p class="duration">60 minutes</p>
-            <p>Gentle, supportive care for expectant mothers, with positioning designed for comfort.</p>
-          </article>
-          <article class="service">
-            <div class="service-top"><h3>Mindful Movement</h3><span class="price">$40</span></div>
-            <p class="duration">45 minutes</p>
-            <p>Guided stretching and breathwork to restore mobility and calm the mind.</p>
-          </article>
-          <article class="service">
-            <div class="service-top"><h3>Couples Retreat</h3><span class="price">$170</span></div>
-            <p class="duration">90 minutes</p>
-            <p>Side-by-side massage in a shared room, with tea and a quiet cool-down afterward.</p>
-          </article>
-        </div>
-        <p class="note">Prices are starting rates. Add-ons and extended sessions are available.</p>
-      </div>
-    </section>
-
-    <section class="section alt" id="about">
-      <div class="container about-grid">
-        <div>
-          <p class="eyebrow">About Us</p>
-          <h2>A studio built around slowing down</h2>
-        </div>
-        <div class="about-text">
-          <p>Rejuvenate opened with a simple idea: most people don't need a spa day, they need a regular place to reset. Our therapists are licensed, continuously trained, and genuinely curious about what helps each client feel better.</p>
-          <p>Treatment rooms are kept warm, quiet, and uncluttered. We keep the lights low, the music soft, and the schedule unhurried, so you can actually switch off.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="reviews">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Client Reviews</p>
-          <h2>What our clients say</h2>
-        </div>
-        <div class="review-grid">
-          <figure class="review">
-            <blockquote>"I walked in stressed and walked out feeling like myself again. The therapist listened first, which made all the difference."</blockquote>
-            <figcaption>Placeholder Client, Regular since 2023</figcaption>
-          </figure>
-          <figure class="review">
-            <blockquote>"The facial was the most relaxing hour I've had in months. My skin looked brighter the next morning."</blockquote>
-            <figcaption>Placeholder Client, First-time visitor</figcaption>
-          </figure>
-          <figure class="review">
-            <blockquote>"Booking was easy, the room felt private, and I left with a plan for stretching at home. Highly recommend."</blockquote>
-            <figcaption>Placeholder Client, Couples Retreat</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="section alt" id="visit">
-      <div class="container visit-grid">
-        <div>
-          <p class="eyebrow">Visit Us</p>
-          <h2>Find your way to Rejuvenate</h2>
-          <p class="address">123 Main Street, Your City, ST 00000</p>
-          <p><a href="tel:+15551234567">(555) 123-4567</a></p>
-          <p><a href="mailto:hello@rejuvenate.example">hello@rejuvenate.example</a></p>
-
-          <div class="hours">
-            <h3>Hours</h3>
-            <div class="hours-row"><span>Monday to Friday</span><span>9:00am to 8:00pm</span></div>
-            <div class="hours-row"><span>Saturday</span><span>10:00am to 6:00pm</span></div>
-            <div class="hours-row"><span>Sunday</span><span>10:00am to 4:00pm</span></div>
-          </div>
-        </div>
-        <div class="map-placeholder">
-          <p>Map or photo of the studio goes here</p>
-        </div>
-      </div>
-    </section>
-
   </main>
+
+  <div class="legal-note">
+    <div class="container">
+      Rejuvenate is in development and has not been evaluated or cleared by any regulatory agency. The information on this site is for general interest only and is not medical advice.
+    </div>
+  </div>
 
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
-        <p class="footer-logo">Rejuvenate</p>
-        <p>Massage, facials, and mindful wellness for body and mind.</p>
+        <p class="footer-logo">Rejuvenate<span>.</span></p>
+        <p>Incline-aware power assist for wheelchairs, in development.</p>
       </div>
       <div>
         <p class="footer-heading">Explore</p>
-        <p><a href="#services">Services</a></p>
-        <p><a href="#about">About</a></p>
-        <p><a href="#reviews">Reviews</a></p>
-        <p><a href="#book">Book a session</a></p>
+        <p><a href="#how-it-works">How It Works</a></p>
+        <p><a href="#safety">Safety</a></p>
+        <p><a href="#roadmap">Roadmap</a></p>
+        <p><a href="#faq">FAQ</a></p>
       </div>
       <div>
         <p class="footer-heading">Contact</p>
         <p>123 Main Street, Your City</p>
         <p>(555) 123-4567</p>
-        <p>hello@rejuvenate.example</p>
+        <p>hello@rejuvenatemobility.example</p>
       </div>
     </div>
-    <p class="copyright">&copy; 2026 Rejuvenate. All rights reserved.</p>
+    <p class="copyright">&copy; <span id="year">2026</span> REJUVENATE LLC. All rights reserved.</p>
   </footer>
 
   <script>
@@ -643,15 +968,18 @@
       });
     });
 
-    // Booking form (confirmation only until connected to a form service)
-    const form = document.querySelector('.booking-card');
+    // Waitlist form (confirmation only until connected to a form service)
+    const form = document.getElementById('inquiry');
     const status = form.querySelector('.form-status');
 
     form.addEventListener('submit', event => {
       event.preventDefault();
-      status.textContent = 'Thanks! We received your request and will be in touch shortly.';
+      status.textContent = 'Thanks! You are on the list. We will be in touch soon.';
       form.reset();
     });
+
+    // Keep the copyright year current
+    document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
