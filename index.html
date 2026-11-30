@@ -405,22 +405,27 @@
             </div>
 
             <!-- Input Box Wrapper -->
-            <div class="relative flex items-end bg-white dark:bg-zinc-900 border border-gray-300 dark:border-zinc-700/80 focus-within:border-[#2B8A96] dark:focus-within:border-[#5DBB7B] focus-within:ring-2 focus-within:ring-teal-500/20 rounded-2xl shadow-lg transition-all">
+            <div id="inputBoxWrapper" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" class="relative flex items-end bg-white dark:bg-zinc-900 border border-gray-300 dark:border-zinc-700/80 focus-within:border-[#2B8A96] dark:focus-within:border-[#5DBB7B] focus-within:ring-2 focus-within:ring-teal-500/20 rounded-2xl shadow-lg transition-all">
                 <textarea 
                     id="messageInput" 
                     rows="1" 
+                    spellcheck="false"
+                    data-gramm="false"
+                    data-gramm_editor="false"
+                    data-enable-grammarly="false"
                     placeholder="Message Rejuvenate..." 
-                    class="w-full max-h-44 py-3.5 pl-4 pr-24 bg-transparent border-0 focus:ring-0 focus:outline-none resize-none text-sm sm:text-base text-gray-900 dark:text-zinc-100 placeholder-gray-400 dark:placeholder-zinc-500 leading-relaxed"
+                    class="w-full max-h-44 py-3.5 pl-4 pr-28 bg-transparent border-0 focus:ring-0 focus:outline-none resize-none text-sm sm:text-base text-gray-900 dark:text-zinc-100 placeholder-gray-400 dark:placeholder-zinc-500 leading-relaxed"
                 ></textarea>
 
                 <!-- Send Button -->
                 <button 
                     id="sendBtn" 
+                    type="button"
                     disabled
                     title="Send message (Enter)"
-                    class="absolute right-2 bottom-2 w-10 h-10 rounded-xl bg-gradient-to-tr from-[#2B8A96] to-[#5DBB7B] hover:opacity-90 disabled:bg-none disabled:bg-gray-200 dark:disabled:bg-zinc-800 disabled:text-gray-400 dark:disabled:text-zinc-600 text-white flex items-center justify-center transition-all active:scale-95 disabled:cursor-not-allowed shadow-sm"
+                    class="absolute right-2.5 bottom-2.5 z-20 w-10 h-10 rounded-xl bg-gradient-to-tr from-[#2B8A96] to-[#5DBB7B] hover:opacity-95 disabled:bg-none disabled:bg-gray-200 dark:disabled:bg-zinc-800 disabled:text-gray-400 dark:disabled:text-zinc-600 text-white flex items-center justify-center transition-all active:scale-95 disabled:cursor-not-allowed shadow-md shadow-teal-600/20"
                 >
-                    <i class="fa-solid fa-arrow-up text-sm"></i>
+                    <i class="fa-solid fa-arrow-up text-sm pointer-events-none"></i>
                 </button>
             </div>
             
@@ -608,23 +613,204 @@
             localStorage.removeItem('rejuvenate_demo_fallback');
         });
 
-        resetSettingsBtn.addEventListener('click', () => {
-            customApiKey = "";
-            systemInstruction = DEFAULT_SYSTEM_INSTRUCTION;
-            temperature = 0.7;
+        // ==========================================
+        // 5. UI RENDERING & MESSAGE HELPERS
+        // ==========================================
+        function scrollToBottom() {
+            requestAnimationFrame(() => {
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            });
+        }
 
-            customApiKeyInput.value = "";
-            systemPromptInput.value = DEFAULT_SYSTEM_INSTRUCTION;
-            temperatureInput.value = "0.7";
-            temperatureValue.textContent = "0.7";
+        function showToast(msg) {
+            toastMessage.textContent = msg;
+            toastNotification.classList.remove('hidden');
+        }
 
-            localStorage.removeItem('rejuvenate_api_key');
-            localStorage.removeItem('rejuvenate_system_prompt');
-            localStorage.removeItem('rejuvenate_temperature');
+        closeToastBtn.addEventListener('click', () => {
+            toastNotification.classList.add('hidden');
         });
 
+        function syncSendButtonState() {
+            const hasText = messageInput.value.trim().length > 0;
+            const shouldEnable = hasText && !isGenerating;
+            sendBtn.disabled = !shouldEnable;
+
+            if (shouldEnable) {
+                sendBtn.classList.remove('opacity-50');
+                sendBtn.classList.add('opacity-100');
+            } else {
+                sendBtn.classList.remove('opacity-100');
+            }
+        }
+
+        function adjustTextareaHeight() {
+            messageInput.style.height = 'auto';
+            const nextHeight = Math.min(messageInput.scrollHeight, 176);
+            messageInput.style.height = `${Math.max(nextHeight, 44)}px`;
+            syncSendButtonState();
+        }
+
+        function createAiAvatarElement() {
+            const avatar = document.createElement('div');
+            avatar.className = 'flex-none w-9 h-9 rounded-xl bg-white dark:bg-zinc-900 border border-teal-200/80 dark:border-teal-800/60 flex items-center justify-center shadow-sm mt-0.5';
+            avatar.innerHTML = `<span class="font-bold text-sm bg-gradient-to-tr from-[#2B8A96] to-[#5DBB7B] bg-clip-text text-transparent">R</span>`;
+            return avatar;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function appendUserMessage(text) {
+            welcomeScreen.classList.add('hidden');
+
+            const wrapper = document.createElement('div');
+            wrapper.className = 'flex justify-end message-animate';
+
+            const bubble = document.createElement('div');
+            bubble.className = 'max-w-[85%] sm:max-w-[75%] px-4 py-3 rounded-2xl rounded-br-sm bg-gradient-to-tr from-[#2B8A96] to-[#3B9E8A] text-white text-sm sm:text-base shadow-md whitespace-pre-wrap break-words';
+            bubble.textContent = text;
+
+            wrapper.appendChild(bubble);
+            messagesList.appendChild(wrapper);
+            scrollToBottom();
+        }
+
+        function enhanceCodeBlocks(container) {
+            if (typeof hljs !== 'undefined') {
+                container.querySelectorAll('pre code').forEach((block) => {
+                    try {
+                        hljs.highlightElement(block);
+                    } catch (_) {}
+                });
+            }
+
+            container.querySelectorAll('pre').forEach((pre) => {
+                if (pre.querySelector('.copy-code-btn')) return;
+                pre.classList.add('relative', 'group');
+
+                const copyBtn = document.createElement('button');
+                copyBtn.type = 'button';
+                copyBtn.className = 'copy-code-btn absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-zinc-700/90 hover:bg-zinc-600 text-zinc-100 border border-white/10 transition-all';
+                copyBtn.innerHTML = '<i class="fa-regular fa-copy mr-1"></i>Copy';
+
+                copyBtn.addEventListener('click', () => {
+                    const codeEl = pre.querySelector('code');
+                    const codeText = codeEl ? codeEl.innerText : pre.innerText;
+                    const tempArea = document.createElement('textarea');
+                    tempArea.value = codeText;
+                    tempArea.setAttribute('readonly', '');
+                    tempArea.style.position = 'absolute';
+                    tempArea.style.left = '-9999px';
+                    document.body.appendChild(tempArea);
+                    tempArea.select();
+                    try {
+                        document.execCommand('copy');
+                        copyBtn.innerHTML = '<i class="fa-solid fa-check mr-1 text-emerald-400"></i>Copied';
+                    } catch (_) {
+                        copyBtn.innerHTML = '<i class="fa-solid fa-xmark mr-1 text-red-400"></i>Failed';
+                    }
+                    document.body.removeChild(tempArea);
+                    setTimeout(() => {
+                        copyBtn.innerHTML = '<i class="fa-regular fa-copy mr-1"></i>Copy';
+                    }, 1800);
+                });
+
+                pre.appendChild(copyBtn);
+            });
+        }
+
+        function appendAIMessage(markdownText) {
+            welcomeScreen.classList.add('hidden');
+
+            const wrapper = document.createElement('div');
+            wrapper.className = 'flex items-start space-x-3 message-animate';
+
+            const avatar = createAiAvatarElement();
+            const contentCard = document.createElement('div');
+            contentCard.className = 'flex-1 min-w-0 px-4 py-3.5 rounded-2xl rounded-tl-sm bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 shadow-sm text-sm sm:text-base text-gray-800 dark:text-zinc-100 markdown-body';
+
+            if (typeof marked !== 'undefined') {
+                contentCard.innerHTML = marked.parse(markdownText);
+            } else {
+                contentCard.innerHTML = `<p>${escapeHtml(markdownText)}</p>`;
+            }
+
+            enhanceCodeBlocks(contentCard);
+
+            wrapper.appendChild(avatar);
+            wrapper.appendChild(contentCard);
+            messagesList.appendChild(wrapper);
+            scrollToBottom();
+        }
+
+        function appendErrorMessage(errText) {
+            welcomeScreen.classList.add('hidden');
+
+            const wrapper = document.createElement('div');
+            wrapper.id = 'latestErrorBubble';
+            wrapper.className = 'flex items-start space-x-3 message-animate';
+
+            const iconBox = document.createElement('div');
+            iconBox.className = 'flex-none w-9 h-9 rounded-xl bg-red-500/15 border border-red-500/30 text-red-500 flex items-center justify-center mt-0.5';
+            iconBox.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-sm"></i>';
+
+            const card = document.createElement('div');
+            card.className = 'flex-1 min-w-0 px-4 py-3 rounded-2xl rounded-tl-sm bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-300 text-sm space-y-1';
+            card.innerHTML = `
+                <p class="font-semibold text-xs uppercase tracking-wider text-red-600 dark:text-red-400">Rejuvenate Connection Notice</p>
+                <p class="break-words">${escapeHtml(errText)}</p>
+                <p class="text-xs opacity-80">Tip: You can check or update your Gemini API key in Settings (<i class="fa-solid fa-gear"></i>).</p>
+            `;
+
+            wrapper.appendChild(iconBox);
+            wrapper.appendChild(card);
+            messagesList.appendChild(wrapper);
+            scrollToBottom();
+        }
+
+        let typingIndicatorEl = null;
+
+        function appendTypingIndicator() {
+            removeTypingIndicator();
+            welcomeScreen.classList.add('hidden');
+
+            const wrapper = document.createElement('div');
+            wrapper.id = 'typingIndicatorRow';
+            wrapper.className = 'flex items-start space-x-3 message-animate';
+
+            const avatar = createAiAvatarElement();
+            const bubble = document.createElement('div');
+            bubble.className = 'px-4 py-3.5 rounded-2xl rounded-tl-sm bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 flex items-center space-x-1.5 shadow-sm';
+            bubble.innerHTML = `
+                <span class="typing-dot w-2 h-2 rounded-full bg-[#2B8A96]"></span>
+                <span class="typing-dot w-2 h-2 rounded-full bg-[#3FA389]"></span>
+                <span class="typing-dot w-2 h-2 rounded-full bg-[#5DBB7B]"></span>
+            `;
+
+            wrapper.appendChild(avatar);
+            wrapper.appendChild(bubble);
+            messagesList.appendChild(wrapper);
+            typingIndicatorEl = wrapper;
+            scrollToBottom();
+        }
+
+        function removeTypingIndicator() {
+            if (typingIndicatorEl && typingIndicatorEl.parentNode) {
+                typingIndicatorEl.parentNode.removeChild(typingIndicatorEl);
+            }
+            const leftover = document.getElementById('typingIndicatorRow');
+            if (leftover && leftover.parentNode) {
+                leftover.parentNode.removeChild(leftover);
+            }
+            typingIndicatorEl = null;
+        }
+
         // ==========================================
-        // 7. GEMINI API INTEGRATION & LOCAL FALLBACK
+        // 6. GEMINI API INTEGRATION & LOCAL FALLBACK
         // ==========================================
         function extractTextFromResponse(result) {
             if (!result) return "";
@@ -660,7 +846,7 @@
             const q = userPrompt.toLowerCase();
 
             if (/^(hi|hello|hey|greetings|howdy|yo)\b/.test(q)) {
-                return `Hello! I'm **Rejuvenate**, your context-aware AI assistant. How can I help refresh your workflow today?\n\n> *Note: I am currently running in **Local Demo Mode** because the external Gemini API service returned a permission restriction in this environment. You can add a personal Gemini API key anytime in **Settings** (<i class="fa-solid fa-gear"></i>) for live cloud responses.*`;
+                return `Hello! I'm **Rejuvenate**, your context-aware AI assistant. How can I help refresh your workflow today?\n\n> *Note: I am currently running in **Local Demo Mode** because no authenticated Gemini API session was available in this preview environment. You can add a personal Gemini API key anytime in **Settings** (<i class="fa-solid fa-gear"></i>) for live cloud responses.*`;
             }
 
             if (q.includes('who are you') || q.includes('your name') || q.includes('what are you')) {
@@ -683,17 +869,15 @@
                 return `Here is a polished, concise follow-up email template:\n\n**Subject:** Thank you – [Role Name] Technical Interview\n\nHi [Interviewer's Name],\n\nThank you for taking the time to speak with me today about the **[Role Name]** position. I really enjoyed discussing [specific technical topic or project discussed] and learning more about how your team approaches engineering challenges.\n\nOur conversation reinforced my enthusiasm for contributing to [Company Name]. Please let me know if there is any additional information I can share.\n\nBest regards,  \n**[Your Name]**`;
             }
 
-            return `I received your message: *"${userPrompt}"*\n\nI'm **Rejuvenate**, currently operating in **Local Demo Mode** because the Gemini API service returned a permission restriction in this preview runtime. \n\n### How to enable live AI responses:\n1. Click the **Settings (<i class="fa-solid fa-gear"></i>)** button in the top-right corner.\n2. Paste a valid **Gemini API Key** from Google AI Studio.\n3. Click **Save Changes** and send your message again!`;
+            return `I received your message: *"${userPrompt}"*\n\nI'm **Rejuvenate**, currently operating in **Local Demo Mode** because the preview environment does not have an authenticated Gemini API key active.\n\n### How to enable live AI responses:\n1. Click the **Settings (<i class="fa-solid fa-gear"></i>)** button in the top-right corner.\n2. Paste a valid **Gemini API Key** from Google AI Studio.\n3. Click **Save Changes** and send your message again!`;
         }
 
-        async function fetchGeminiWithRetry(userText, maxRetries = 2) {
-            // Clean runtime-injected apiKey pattern
+        async function fetchGeminiWithRetry(maxRetries = 1) {
             const apiKey = customApiKey || "";
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+            const hasCustomKey = Boolean(customApiKey);
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
 
-            // Format conversation history cleanly using standard Gemini v1beta contents schema
             const contentsPayload = conversationHistory.map((turn, index) => {
-                // Prepend system instruction cleanly to the first user turn for maximum endpoint compatibility
                 if (index === 0 && turn.role === 'user' && systemInstruction) {
                     return {
                         role: 'user',
@@ -713,52 +897,70 @@
                 }
             };
 
-            let delay = 1000;
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 8000);
+
+            let delay = 700;
             let lastError = null;
 
-            for (let attempt = 0; attempt <= maxRetries; attempt++) {
-                try {
-                    const response = await fetch(apiUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
+            try {
+                for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                    try {
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload),
+                            signal: controller.signal
+                        });
 
-                    if (!response.ok) {
-                        const errorData = await response.json().catch(() => ({}));
-                        const msg = errorData.error?.message || `HTTP ${response.status} (${response.statusText})`;
+                        if (!response.ok) {
+                            const errorData = await response.json().catch(() => ({}));
+                            const msg = errorData.error?.message || `HTTP ${response.status} (${response.statusText})`;
 
-                        // Do not retry 401/403 Permission Denied errors
-                        if (response.status === 401 || response.status === 403) {
-                            const permError = new Error(msg);
-                            permError.isPermissionError = true;
-                            throw permError;
+                            if (response.status === 400 || response.status === 401 || response.status === 403) {
+                                const authErr = new Error(msg);
+                                authErr.isAuthOrFallbackEligible = true;
+                                authErr.isCustomKeyRejected = hasCustomKey && (response.status === 400 || response.status === 401 || response.status === 403 || /api key/i.test(msg));
+                                throw authErr;
+                            }
+
+                            if ((response.status === 429 || response.status >= 500) && attempt < maxRetries) {
+                                await new Promise(resolve => setTimeout(resolve, delay));
+                                delay *= 2;
+                                continue;
+                            }
+                            const httpErr = new Error(msg);
+                            httpErr.isAuthOrFallbackEligible = !hasCustomKey;
+                            throw httpErr;
                         }
 
-                        if ((response.status === 429 || response.status >= 500) && attempt < maxRetries) {
-                            await new Promise(resolve => setTimeout(resolve, delay));
-                            delay *= 2;
-                            continue;
+                        return await response.json();
+                    } catch (err) {
+                        lastError = err;
+                        if (err.isAuthOrFallbackEligible || err.name === 'AbortError' || attempt >= maxRetries) {
+                            if (err.name === 'AbortError') {
+                                const timeoutErr = new Error("Request timed out connecting to Gemini.");
+                                timeoutErr.isAuthOrFallbackEligible = !hasCustomKey;
+                                lastError = timeoutErr;
+                            } else if (!hasCustomKey) {
+                                err.isAuthOrFallbackEligible = true;
+                            }
+                            break;
                         }
-                        throw new Error(msg);
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        delay *= 2;
                     }
-
-                    return await response.json();
-                } catch (err) {
-                    lastError = err;
-                    if (err.isPermissionError || attempt >= maxRetries) {
-                        break;
-                    }
-                    await new Promise(resolve => setTimeout(resolve, delay));
-                    delay *= 2;
                 }
+            } finally {
+                clearTimeout(timeoutId);
             }
 
             throw lastError || new Error("Failed to connect to the Gemini API.");
         }
 
         async function handleSendMessage(customText = null) {
-            const text = (customText !== null ? customText : messageInput.value).trim();
+            const rawText = customText !== null ? customText : messageInput.value;
+            const text = rawText.trim();
             if (!text || isGenerating) return;
 
             if (customText === null) {
@@ -767,21 +969,19 @@
             }
 
             isGenerating = true;
-            sendBtn.disabled = true;
+            syncSendButtonState();
             toastNotification.classList.add('hidden');
 
-            // 1. Render User Message & Update History
             appendUserMessage(text);
             conversationHistory.push({
                 role: 'user',
                 parts: [{ text: text }]
             });
 
-            // 2. Show Typing Indicator
             appendTypingIndicator();
 
             try {
-                const result = await fetchGeminiWithRetry(text);
+                const result = await fetchGeminiWithRetry();
                 const aiResponseText = extractTextFromResponse(result);
 
                 removeTypingIndicator();
@@ -799,10 +999,9 @@
             } catch (error) {
                 removeTypingIndicator();
                 const errMsg = error?.message || "Unable to reach Rejuvenate right now.";
-                const isPermissionDenied = error?.isPermissionError || /permission|denied|api key|403|401/i.test(errMsg);
+                const canFallbackLocally = !error?.isCustomKeyRejected && demoFallbackEnabled && (!customApiKey || error?.isAuthOrFallbackEligible);
 
-                // Seamless built-in local fallback if running outside an authenticated runtime without a custom key
-                if (isPermissionDenied && demoFallbackEnabled && !customApiKey) {
+                if (canFallbackLocally) {
                     modelBadge.textContent = "Demo Mode";
                     const demoReply = generateLocalDemoResponse(text);
                     appendAIMessage(demoReply);
@@ -811,7 +1010,6 @@
                         parts: [{ text: demoReply }]
                     });
                 } else {
-                    // Roll back the failed user turn so conversationHistory stays alternating user/model
                     if (conversationHistory.length > 0 && conversationHistory[conversationHistory.length - 1].role === 'user') {
                         conversationHistory.pop();
                     }
@@ -819,26 +1017,34 @@
                 }
             } finally {
                 isGenerating = false;
+                syncSendButtonState();
                 adjustTextareaHeight();
                 messageInput.focus();
             }
         }
 
         // ==========================================
-        // 8. EVENT LISTENERS
+        // 7. EVENT LISTENERS
         // ==========================================
         messageInput.addEventListener('input', adjustTextareaHeight);
         messageInput.addEventListener('change', adjustTextareaHeight);
         messageInput.addEventListener('keyup', adjustTextareaHeight);
 
         messageInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' && !e.shiftKey) {
+            if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
                 e.preventDefault();
-                handleSendMessage();
+                if (messageInput.value.trim().length > 0 && !isGenerating) {
+                    handleSendMessage();
+                }
             }
         });
 
-        sendBtn.addEventListener('click', () => handleSendMessage());
+        sendBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (messageInput.value.trim().length > 0 && !isGenerating) {
+                handleSendMessage();
+            }
+        });
 
         // Clear / New Chat Session
         clearChatBtn.addEventListener('click', () => {
