@@ -213,13 +213,91 @@
                     <span>New Chat</span>
                 </button>
 
-                <!-- Theme Toggle Button -->
-                <button id="themeToggleBtn" title="Toggle Dark/Light Theme" class="w-10 h-10 rounded-xl flex items-center justify-center text-gray-600 dark:text-zinc-300 hover:bg-teal-50 dark:hover:bg-zinc-800 hover:text-teal-700 dark:hover:text-teal-300 border border-gray-200 dark:border-zinc-700 transition-all active:scale-95">
-                    <i id="themeIcon" class="fa-solid fa-sun text-sm"></i>
+                <!-- Settings Button -->
+                <button id="settingsBtn" title="Settings" class="w-10 h-10 rounded-xl flex items-center justify-center text-gray-600 dark:text-zinc-300 hover:bg-teal-50 dark:hover:bg-zinc-800 hover:text-teal-700 dark:hover:text-teal-300 border border-gray-200 dark:border-zinc-700 transition-all active:scale-95">
+                    <i class="fa-solid fa-gear text-sm"></i>
                 </button>
             </div>
         </div>
     </header>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="w-full max-w-md rounded-2xl bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 shadow-2xl overflow-hidden message-animate">
+            <div class="px-5 py-4 border-b border-gray-200 dark:border-zinc-800 flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-sliders text-[#2B8A96]"></i>
+                    <h3 class="font-semibold text-base">Rejuvenate Settings</h3>
+                </div>
+                <button id="closeSettingsBtn" class="w-8 h-8 rounded-lg flex items-center justify-center text-gray-500 hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <div class="p-5 space-y-4 text-sm">
+                <!-- Optional Custom API Key -->
+                <div class="space-y-1.5">
+                    <label for="customApiKeyInput" class="block font-medium text-gray-700 dark:text-zinc-300">
+                        Gemini API Key <span class="text-xs font-normal text-gray-400">(Optional — uses built-in runtime key if blank)</span>
+                    </label>
+                    <input 
+                        type="password" 
+                        id="customApiKeyInput" 
+                        placeholder="AIzaSy... (leave blank for runtime default)"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-zinc-950 border border-gray-300 dark:border-zinc-700 focus:border-[#2B8A96] focus:outline-none text-gray-900 dark:text-zinc-100"
+                    />
+                </div>
+
+                <!-- System Prompt -->
+                <div class="space-y-1.5">
+                    <label for="systemPromptInput" class="block font-medium text-gray-700 dark:text-zinc-300">System Instruction</label>
+                    <textarea 
+                        id="systemPromptInput" 
+                        rows="3"
+                        class="w-full px-3.5 py-2 rounded-xl bg-gray-50 dark:bg-zinc-950 border border-gray-300 dark:border-zinc-700 focus:border-[#2B8A96] focus:outline-none text-gray-900 dark:text-zinc-100 resize-none"
+                    ></textarea>
+                </div>
+
+                <!-- Temperature Slider -->
+                <div class="space-y-1.5">
+                    <div class="flex justify-between">
+                        <label for="temperatureInput" class="font-medium text-gray-700 dark:text-zinc-300">Creativity (Temperature)</label>
+                        <span id="temperatureValue" class="text-xs font-mono px-2 py-0.5 rounded bg-teal-500/10 text-[#2B8A96] dark:text-teal-400">0.7</span>
+                    </div>
+                    <input 
+                        type="range" 
+                        id="temperatureInput" 
+                        min="0" 
+                        max="1.5" 
+                        step="0.1" 
+                        value="0.7"
+                        class="w-full accent-[#2B8A96] cursor-pointer"
+                    />
+                </div>
+
+                <!-- Theme Toggle Row -->
+                <div class="flex items-center justify-between pt-2 border-t border-gray-200 dark:border-zinc-800">
+                    <div>
+                        <p class="font-medium text-gray-700 dark:text-zinc-300">Appearance</p>
+                        <p class="text-xs text-gray-500 dark:text-zinc-400">Switch between Dark and Light mode</p>
+                    </div>
+                    <button id="themeToggleBtn" type="button" class="flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-medium bg-gray-100 dark:bg-zinc-800 hover:bg-teal-50 dark:hover:bg-zinc-700 text-gray-700 dark:text-zinc-200 border border-gray-200 dark:border-zinc-700 transition-all">
+                        <i id="themeIcon" class="fa-solid fa-sun"></i>
+                        <span id="themeLabel">Dark Mode</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="px-5 py-3.5 bg-gray-50 dark:bg-zinc-950/60 border-t border-gray-200 dark:border-zinc-800 flex justify-end space-x-2">
+                <button id="resetSettingsBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-medium text-gray-600 dark:text-zinc-400 hover:bg-gray-200/70 dark:hover:bg-zinc-800 transition-colors">
+                    Reset Defaults
+                </button>
+                <button id="saveSettingsBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-[#2B8A96] to-[#5DBB7B] hover:opacity-90 shadow-sm transition-all">
+                    Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- Main Chat Container -->
     <main id="chatContainer" class="flex-1 overflow-y-auto px-4 py-6 scroll-smooth">
@@ -320,7 +398,7 @@
                     id="messageInput" 
                     rows="1" 
                     placeholder="Message Rejuvenate..." 
-                    class="w-full max-h-44 py-3.5 pl-4 pr-14 bg-transparent border-0 focus:ring-0 focus:outline-none resize-none text-sm sm:text-base text-gray-900 dark:text-zinc-100 placeholder-gray-400 dark:placeholder-zinc-500 leading-relaxed"
+                    class="w-full max-h-44 py-3.5 pl-4 pr-24 bg-transparent border-0 focus:ring-0 focus:outline-none resize-none text-sm sm:text-base text-gray-900 dark:text-zinc-100 placeholder-gray-400 dark:placeholder-zinc-500 leading-relaxed"
                 ></textarea>
 
                 <!-- Send Button -->
@@ -344,23 +422,22 @@
 
     <script>
         /**
-         * Gemini AI Chatbot Application Logic
+         * Rejuvenate AI Chatbot Application Logic
          * Features:
          * - Session-based conversation memory (contents history array)
+         * - Resilient Gemini API integration with runtime key injection + custom key override
+         * - Visible assistant error bubbles so replies never fail silently
          * - Markdown & Syntax Highlighting via Marked.js & Highlight.js
-         * - One-click Code Block Copy
-         * - Exponential Backoff Retry for Gemini API
-         * - Dark / Light Theme Persistence
          */
 
         // ==========================================
         // 1. STATE & CONFIGURATION
         // ==========================================
-        const apiKey = ""; // Canvas provides runtime API key automatically
-        const GEMINI_MODEL = "gemini-3-flash-preview";
-        const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
+        const DEFAULT_SYSTEM_INSTRUCTION = "You are Rejuvenate, a helpful, intelligent, and concise AI assistant. Always identify yourself as Rejuvenate when asked who you are. Format your responses cleanly using Markdown. Use code blocks with language identifiers when sharing code.";
 
-        const SYSTEM_INSTRUCTION = "You are Rejuvenate, a helpful, intelligent, and concise AI assistant. Always identify yourself as Rejuvenate when asked who you are. Format your responses cleanly using Markdown. Use code blocks with language identifiers when sharing code.";
+        let customApiKey = localStorage.getItem('rejuvenate_api_key') || "";
+        let systemInstruction = localStorage.getItem('rejuvenate_system_prompt') || DEFAULT_SYSTEM_INSTRUCTION;
+        let temperature = parseFloat(localStorage.getItem('rejuvenate_temperature') || "0.7");
 
         // Stores conversation history in Gemini API format: [{ role: 'user' | 'model', parts: [{ text: '...' }] }]
         let conversationHistory = [];
@@ -375,8 +452,18 @@
         const messageInput = document.getElementById('messageInput');
         const sendBtn = document.getElementById('sendBtn');
         const clearChatBtn = document.getElementById('clearChatBtn');
+        const settingsBtn = document.getElementById('settingsBtn');
+        const settingsModal = document.getElementById('settingsModal');
+        const closeSettingsBtn = document.getElementById('closeSettingsBtn');
+        const saveSettingsBtn = document.getElementById('saveSettingsBtn');
+        const resetSettingsBtn = document.getElementById('resetSettingsBtn');
+        const customApiKeyInput = document.getElementById('customApiKeyInput');
+        const systemPromptInput = document.getElementById('systemPromptInput');
+        const temperatureInput = document.getElementById('temperatureInput');
+        const temperatureValue = document.getElementById('temperatureValue');
         const themeToggleBtn = document.getElementById('themeToggleBtn');
         const themeIcon = document.getElementById('themeIcon');
+        const themeLabel = document.getElementById('themeLabel');
         const toastNotification = document.getElementById('toastNotification');
         const toastMessage = document.getElementById('toastMessage');
         const closeToastBtn = document.getElementById('closeToastBtn');
@@ -384,44 +471,101 @@
         // ==========================================
         // 3. MARKDOWN & HIGHLIGHTER SETUP
         // ==========================================
-        marked.setOptions({
-            breaks: true,
-            gfm: true,
-            highlight: function(code, lang) {
-                if (lang && hljs.getLanguage(lang)) {
-                    try {
-                        return hljs.highlight(code, { language: lang }).value;
-                    } catch (err) {}
+        if (typeof marked !== 'undefined') {
+            marked.setOptions({
+                breaks: true,
+                gfm: true,
+                highlight: function(code, lang) {
+                    if (typeof hljs !== 'undefined') {
+                        if (lang && hljs.getLanguage(lang)) {
+                            try {
+                                return hljs.highlight(code, { language: lang }).value;
+                            } catch (err) {}
+                        }
+                        try {
+                            return hljs.highlightAuto(code).value;
+                        } catch (err) {}
+                    }
+                    return code;
                 }
-                return hljs.highlightAuto(code).value;
-            }
-        });
+            });
+        }
 
         // ==========================================
-        // 4. THEME MANAGEMENT
+        // 4. THEME & SETTINGS MANAGEMENT
         // ==========================================
-        function initTheme() {
-            const savedTheme = localStorage.getItem('gemini_chat_theme');
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            
-            if (savedTheme === 'light' || (!savedTheme && !prefersDark)) {
-                document.documentElement.classList.remove('dark');
-                themeIcon.classList.replace('fa-sun', 'fa-moon');
-            } else {
+        function updateThemeUI(isDark) {
+            if (isDark) {
                 document.documentElement.classList.add('dark');
-                themeIcon.classList.replace('fa-moon', 'fa-sun');
+                if (themeIcon) themeIcon.className = 'fa-solid fa-sun';
+                if (themeLabel) themeLabel.textContent = 'Dark Mode';
+            } else {
+                document.documentElement.classList.remove('dark');
+                if (themeIcon) themeIcon.className = 'fa-solid fa-moon';
+                if (themeLabel) themeLabel.textContent = 'Light Mode';
             }
         }
 
+        function initTheme() {
+            const savedTheme = localStorage.getItem('gemini_chat_theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const isDark = savedTheme ? savedTheme === 'dark' : prefersDark;
+            updateThemeUI(isDark);
+        }
+
         themeToggleBtn.addEventListener('click', () => {
-            const isDark = document.documentElement.classList.toggle('dark');
-            if (isDark) {
-                themeIcon.classList.replace('fa-moon', 'fa-sun');
-                localStorage.setItem('gemini_chat_theme', 'dark');
-            } else {
-                themeIcon.classList.replace('fa-sun', 'fa-moon');
-                localStorage.setItem('gemini_chat_theme', 'light');
+            const isDark = !document.documentElement.classList.contains('dark');
+            updateThemeUI(isDark);
+            localStorage.setItem('gemini_chat_theme', isDark ? 'dark' : 'light');
+        });
+
+        settingsBtn.addEventListener('click', () => {
+            customApiKeyInput.value = customApiKey;
+            systemPromptInput.value = systemInstruction;
+            temperatureInput.value = temperature;
+            temperatureValue.textContent = temperature.toFixed(1);
+            settingsModal.classList.remove('hidden');
+        });
+
+        closeSettingsBtn.addEventListener('click', () => {
+            settingsModal.classList.add('hidden');
+        });
+
+        settingsModal.addEventListener('click', (e) => {
+            if (e.target === settingsModal) {
+                settingsModal.classList.add('hidden');
             }
+        });
+
+        temperatureInput.addEventListener('input', () => {
+            temperatureValue.textContent = parseFloat(temperatureInput.value).toFixed(1);
+        });
+
+        saveSettingsBtn.addEventListener('click', () => {
+            customApiKey = customApiKeyInput.value.trim();
+            systemInstruction = systemPromptInput.value.trim() || DEFAULT_SYSTEM_INSTRUCTION;
+            temperature = parseFloat(temperatureInput.value) || 0.7;
+
+            localStorage.setItem('rejuvenate_api_key', customApiKey);
+            localStorage.setItem('rejuvenate_system_prompt', systemInstruction);
+            localStorage.setItem('rejuvenate_temperature', temperature.toString());
+
+            settingsModal.classList.add('hidden');
+        });
+
+        resetSettingsBtn.addEventListener('click', () => {
+            customApiKey = "";
+            systemInstruction = DEFAULT_SYSTEM_INSTRUCTION;
+            temperature = 0.7;
+
+            customApiKeyInput.value = "";
+            systemPromptInput.value = DEFAULT_SYSTEM_INSTRUCTION;
+            temperatureInput.value = "0.7";
+            temperatureValue.textContent = "0.7";
+
+            localStorage.removeItem('rejuvenate_api_key');
+            localStorage.removeItem('rejuvenate_system_prompt');
+            localStorage.removeItem('rejuvenate_temperature');
         });
 
         // ==========================================
@@ -446,38 +590,43 @@
             });
         }
 
-        // Auto-resize textarea dynamically based on content
         function adjustTextareaHeight() {
             messageInput.style.height = 'auto';
             messageInput.style.height = Math.min(messageInput.scrollHeight, 176) + 'px';
             sendBtn.disabled = messageInput.value.trim().length === 0 || isGenerating;
         }
 
-        // Escape HTML for safe user text rendering
         function escapeHTML(str) {
             const div = document.createElement('div');
             div.textContent = str;
             return div.innerHTML;
         }
 
-        // Add Copy buttons to rendered code blocks
+        function renderMarkdownSafe(markdownText) {
+            if (typeof marked !== 'undefined' && typeof marked.parse === 'function') {
+                try {
+                    return marked.parse(markdownText);
+                } catch (e) {
+                    return escapeHTML(markdownText).replace(/\n/g, '<br>');
+                }
+            }
+            return escapeHTML(markdownText).replace(/\n/g, '<br>');
+        }
+
         function enhanceCodeBlocks(containerElement) {
             const preBlocks = containerElement.querySelectorAll('pre');
             preBlocks.forEach(pre => {
-                // Prevent duplicate headers
                 if (pre.querySelector('.code-header')) return;
 
                 const codeEl = pre.querySelector('code');
                 const rawCode = codeEl ? codeEl.innerText : '';
                 
-                // Detect language class if present
                 let langLabel = 'code';
                 if (codeEl && codeEl.className) {
                     const match = codeEl.className.match(/language-(\w+)/);
                     if (match) langLabel = match[1];
                 }
 
-                // Create top bar for code block
                 const header = document.createElement('div');
                 header.className = 'code-header flex items-center justify-between px-4 py-1.5 bg-zinc-800 text-zinc-400 text-xs border-b border-zinc-700/70 select-none';
                 
@@ -490,7 +639,6 @@
                 copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i><span>Copy</span>';
 
                 copyBtn.addEventListener('click', () => {
-                    // Use document.execCommand('copy') for reliable clipboard access inside iframes
                     const tempTextarea = document.createElement('textarea');
                     tempTextarea.value = rawCode;
                     tempTextarea.style.position = 'fixed';
@@ -536,6 +684,7 @@
         }
 
         function appendTypingIndicator() {
+            removeTypingIndicator();
             const wrapper = document.createElement('div');
             wrapper.id = 'typingIndicator';
             wrapper.className = 'flex items-start space-x-3 message-animate';
@@ -576,11 +725,9 @@
             const bubble = document.createElement('div');
             bubble.className = 'markdown-body rounded-2xl rounded-tl-sm px-4 py-3.5 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 text-gray-800 dark:text-zinc-200 shadow-sm text-sm sm:text-base break-words';
             
-            // Parse markdown safely
-            bubble.innerHTML = marked.parse(markdownText);
+            bubble.innerHTML = renderMarkdownSafe(markdownText);
             enhanceCodeBlocks(bubble);
 
-            // Subtle Copy Response Action Bar below AI Bubble
             const actionRow = document.createElement('div');
             actionRow.className = 'flex items-center space-x-2 mt-1.5 ml-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity';
 
@@ -614,46 +761,121 @@
             scrollToBottom();
         }
 
+        function appendErrorMessage(errorText) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'flex items-start space-x-3 message-animate';
+
+            const avatar = document.createElement('div');
+            avatar.className = 'flex-none w-8 h-8 rounded-xl bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-500 shadow-sm mt-0.5';
+            avatar.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-xs"></i>';
+
+            const bubble = document.createElement('div');
+            bubble.className = 'max-w-[88%] sm:max-w-[85%] rounded-2xl rounded-tl-sm px-4 py-3 bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-300 shadow-sm text-sm leading-relaxed break-words';
+            bubble.innerHTML = `
+                <div class="font-semibold text-xs uppercase tracking-wider text-red-600 dark:text-red-400 mb-1">Rejuvenate Connection Notice</div>
+                <div>${escapeHTML(errorText)}</div>
+                <div class="text-xs opacity-80 mt-1.5">Tip: You can check or configure a Gemini API key in Settings (<i class="fa-solid fa-gear"></i>) if running outside an authenticated runtime.</div>
+            `;
+
+            wrapper.appendChild(avatar);
+            wrapper.appendChild(bubble);
+            messagesList.appendChild(wrapper);
+            scrollToBottom();
+        }
+
         // ==========================================
         // 7. GEMINI API INTEGRATION (WITH BACKOFF)
         // ==========================================
-        async function fetchGeminiWithRetry(payload, maxRetries = 4) {
-            let delay = 1000;
-            for (let attempt = 0; attempt <= maxRetries; attempt++) {
-                try {
-                    const response = await fetch(API_URL, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
+        function extractTextFromResponse(result) {
+            if (!result) return "";
 
-                    if (!response.ok) {
-                        const errorData = await response.json().catch(() => ({}));
-                        // Retry on 429 (Rate Limit) or 5xx (Server Errors)
-                        if ((response.status === 429 || response.status >= 500) && attempt < maxRetries) {
+            // Standard REST API shape: result.candidates[0].content.parts
+            const candidate = result.candidates?.[0];
+            if (candidate) {
+                const parts = candidate.content?.parts;
+                if (Array.isArray(parts) && parts.length > 0) {
+                    const combinedText = parts
+                        .map(part => (typeof part.text === 'string' ? part.text : ''))
+                        .join('');
+                    if (combinedText.trim()) {
+                        return combinedText;
+                    }
+                }
+                // Surface safety or finish reason if parts are empty
+                if (candidate.finishReason && candidate.finishReason !== 'STOP') {
+                    throw new Error(`Response stopped early due to: ${candidate.finishReason}.`);
+                }
+            }
+
+            // Prompt-level block check
+            if (result.promptFeedback?.blockReason) {
+                throw new Error(`Request blocked by safety filter (${result.promptFeedback.blockReason}).`);
+            }
+
+            // SDK / alternative wrapper fallback
+            if (typeof result.text === 'string' && result.text.trim()) {
+                return result.text;
+            }
+
+            return "";
+        }
+
+        async function fetchGeminiWithRetry(payload, maxRetries = 3) {
+            const apiKey = customApiKey || "";
+            const modelsToTry = ["gemini-3-flash-preview", "gemini-2.5-flash"];
+            let lastError = null;
+
+            for (const modelName of modelsToTry) {
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+                let delay = 1000;
+
+                for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                    try {
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        if (!response.ok) {
+                            const errorData = await response.json().catch(() => ({}));
+                            const msg = errorData.error?.message || `HTTP ${response.status} (${response.statusText})`;
+
+                            // If model is not found (404), fall back immediately to next model
+                            if (response.status === 404) {
+                                lastError = new Error(msg);
+                                break;
+                            }
+
+                            // Retry on 429 (Rate Limit) or 5xx (Server Errors)
+                            if ((response.status === 429 || response.status >= 500) && attempt < maxRetries) {
+                                await new Promise(resolve => setTimeout(resolve, delay));
+                                delay *= 2;
+                                continue;
+                            }
+                            throw new Error(msg);
+                        }
+
+                        return await response.json();
+                    } catch (err) {
+                        lastError = err;
+                        if (attempt < maxRetries && !String(err.message).includes('404')) {
                             await new Promise(resolve => setTimeout(resolve, delay));
                             delay *= 2;
                             continue;
                         }
-                        throw new Error(errorData.error?.message || `API Error (${response.status})`);
+                        break;
                     }
-
-                    return await response.json();
-                } catch (err) {
-                    if (attempt === maxRetries) {
-                        throw err;
-                    }
-                    await new Promise(resolve => setTimeout(resolve, delay));
-                    delay *= 2;
                 }
             }
+
+            throw lastError || new Error("Failed to connect to the Gemini API.");
         }
 
         async function handleSendMessage(customText = null) {
             const text = (customText !== null ? customText : messageInput.value).trim();
             if (!text || isGenerating) return;
 
-            // Reset input state
             if (customText === null) {
                 messageInput.value = '';
                 adjustTextareaHeight();
@@ -678,13 +900,15 @@
                 const payload = {
                     contents: conversationHistory,
                     systemInstruction: {
-                        parts: [{ text: SYSTEM_INSTRUCTION }]
+                        parts: [{ text: systemInstruction }]
+                    },
+                    generationConfig: {
+                        temperature: temperature
                     }
                 };
 
                 const result = await fetchGeminiWithRetry(payload);
-                const candidate = result.candidates?.[0];
-                const aiResponseText = candidate?.content?.parts?.[0]?.text;
+                const aiResponseText = extractTextFromResponse(result);
 
                 removeTypingIndicator();
 
@@ -696,13 +920,16 @@
                         parts: [{ text: aiResponseText }]
                     });
                 } else {
-                    throw new Error("Received an empty response from Rejuvenate.");
+                    throw new Error("Rejuvenate received an empty response payload from the model.");
                 }
             } catch (error) {
                 removeTypingIndicator();
-                // Roll back the failed user message from history so context remains valid
-                conversationHistory.pop();
-                showToast(error.message || "Unable to reach Rejuvenate right now. Please try again.");
+                // Roll back the failed user turn so conversationHistory stays alternating user/model
+                if (conversationHistory.length > 0 && conversationHistory[conversationHistory.length - 1].role === 'user') {
+                    conversationHistory.pop();
+                }
+                const errMsg = error?.message || "Unable to reach Rejuvenate right now. Please try again.";
+                appendErrorMessage(errMsg);
             } finally {
                 isGenerating = false;
                 adjustTextareaHeight();
@@ -714,8 +941,9 @@
         // 8. EVENT LISTENERS
         // ==========================================
         messageInput.addEventListener('input', adjustTextareaHeight);
+        messageInput.addEventListener('change', adjustTextareaHeight);
+        messageInput.addEventListener('keyup', adjustTextareaHeight);
 
-        // Enter to send, Shift+Enter for newline
         messageInput.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' && !e.shiftKey) {
                 e.preventDefault();
@@ -729,7 +957,6 @@
         clearChatBtn.addEventListener('click', () => {
             if (isGenerating) return;
             conversationHistory = [];
-            // Remove all messages except the welcome screen
             Array.from(messagesList.children).forEach(child => {
                 if (child.id !== 'welcomeScreen') {
                     child.remove();
@@ -752,6 +979,7 @@
 
         // Initialize application
         initTheme();
+        adjustTextareaHeight();
         messageInput.focus();
     </script>
 </body>
